@@ -23,16 +23,42 @@
             --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
-
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
             background: var(--bg-primary);
             color: var(--text-primary);
             line-height: 1.6;
             min-height: 100vh;
+            padding-top: 70px;
+        }
+
+        /* Top Menu Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 15px 20px;
+            z-index: 1000;
+            flex-wrap: wrap;
+        }
+
+        .navbar a {
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .navbar a:hover, .navbar a.active {
+            color: var(--accent);
         }
 
         .container {
@@ -42,21 +68,30 @@
             padding: 40px 20px;
         }
 
-        .profile-header {
-            text-align: center;
-            margin-bottom: 50px;
-            animation: slideDown 0.6s ease-out;
+        /* Tab-based single view sections */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
         }
 
-        @keyframes slideDown {
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
             from {
                 opacity: 0;
-                transform: translateY(-20px);
+                transform: translateY(10px);
             }
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 50px;
         }
 
         .profile-pic {
@@ -125,20 +160,7 @@
             border-color: var(--accent-hover);
             transform: translateY(-3px);
             box-shadow: 0 6px 20px rgba(255, 107, 107, 0.3);
-        }
-
-        .nav-btn:active {
-            transform: translateY(-1px);
-        }
-
-        .nav-btn.secondary {
-            background: transparent;
-            color: var(--accent);
-            border: 2px solid var(--accent);
-        }
-
-        .nav-btn.secondary:hover {
-            background: var(--accent);
+            text-decoration: none;
             color: white;
         }
 
@@ -149,18 +171,6 @@
             padding: 40px;
             margin-bottom: 30px;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-            animation: slideIn 0.6s ease-out;
-        }
-
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
         }
 
         .section h2 {
@@ -209,11 +219,6 @@
             font-size: 1.2rem;
         }
 
-        .section ul li:hover {
-            color: var(--text-primary);
-            padding-left: 30px;
-        }
-
         a {
             color: var(--accent);
             text-decoration: none;
@@ -226,6 +231,174 @@
             text-decoration: underline;
         }
 
+        /* Project Cards Layout inside Coding Projects */
+        .projects-grid {
+            display: grid;
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .project-card h3 {
+            margin-top: 0;
+        }
+
+        /* Calculator Styles Integrated */
+        .calculator-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .calculator-table {
+            background: #eee;
+            padding: 10px;
+            border-radius: 8px;
+            border-spacing: 6px;
+            border-collapse: separate;
+        }
+
+        .calculator-table input {
+            width: 190px;
+            height: 40px;
+            font-size: 20px;
+            text-align: right;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .calculator-table button {
+            width: 45px;
+            height: 45px;
+            font-size: 16px;
+            cursor: pointer;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: #fff;
+            transition: background 0.2s;
+        }
+
+        .calculator-table button:hover {
+            background: #ddd;
+        }
+
+        /* Student Portal Embedded Widget Styles */
+        .portal-widget {
+            background: #ffffff;
+            color: #333;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .portal-widget input,
+        .portal-widget select {
+            width: 80%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+
+        .portal-widget button {
+            padding: 10px 20px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: var(--transition);
+        }
+
+        .portal-widget button:hover {
+            background: var(--accent-hover);
+        }
+
+        .portal-widget p {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Study Corner Styles */
+        .desk {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .object {
+            padding: 15px 20px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-weight: bold;
+        }
+
+        .float-wrap {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .float-left, .float-right {
+            flex: 1;
+            min-width: 250px;
+            background: var(--bg-primary);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .quote {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .z-stage {
+            position: relative;
+            height: 120px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .z-box {
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+
+        .z1 { background: #e74c3c; z-index: 1; top: 15px; left: 15px; }
+        .z5 { background: #f39c12; z-index: 5; top: 35px; left: 45px; }
+        .z10 { background: #2ecc71; z-index: 10; top: 55px; left: 75px; color: #111; }
+
+        .answer-box {
+            background: var(--bg-primary);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+
         .clinic-container {
             margin-top: 30px;
         }
@@ -236,16 +409,9 @@
             border-radius: 12px;
             border: 2px solid var(--border);
             margin: 20px 0;
-            transition: var(--transition);
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
         }
 
-        .clinic-img:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 35px rgba(255, 107, 107, 0.2);
-        }
-
-        /* Video styling adjustments */
         .video-wrapper {
             display: flex;
             justify-content: center;
@@ -254,7 +420,7 @@
 
         .video-wrapper video {
             width: 100%;
-            max-width: 500px; /* Restricts the video from becoming too wide */
+            max-width: 500px;
             border-radius: 8px;
             border: 2px solid var(--border);
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
@@ -266,11 +432,6 @@
             border-radius: 12px;
             padding: 25px;
             margin-top: 30px;
-        }
-
-        .comment-section h3 {
-            margin-top: 0;
-            margin-bottom: 20px;
         }
 
         .comment-input-group {
@@ -290,17 +451,6 @@
             color: var(--text-primary);
             font-family: inherit;
             font-size: 0.95rem;
-            transition: var(--transition);
-        }
-
-        .comment-input-group input:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
-        }
-
-        .comment-input-group input::placeholder {
-            color: var(--text-secondary);
         }
 
         .comment-input-group button {
@@ -312,17 +462,6 @@
             font-weight: 600;
             cursor: pointer;
             transition: var(--transition);
-            font-size: 0.95rem;
-        }
-
-        .comment-input-group button:hover {
-            background: var(--accent-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
-        }
-
-        .comment-input-group button:active {
-            transform: translateY(0);
         }
 
         .comment-list {
@@ -336,30 +475,6 @@
             padding: 15px;
             margin-bottom: 12px;
             border-radius: 6px;
-            animation: fadeIn 0.3s ease-out;
-            transition: var(--transition);
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateX(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        .comment-item:hover {
-            background: var(--bg-tertiary);
-            padding-left: 20px;
-        }
-
-        .comment-item p {
-            color: var(--text-secondary);
-            margin: 0;
-            word-wrap: break-word;
         }
 
         .empty-state {
@@ -368,162 +483,340 @@
             padding: 30px 15px;
             font-style: italic;
         }
-
-        hr {
-            border: none;
-            border-top: 1px solid var(--border);
-            margin: 30px 0;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 20px 15px;
-            }
-
-            .profile-header h1 {
-                font-size: 1.8rem;
-            }
-
-            .section {
-                padding: 25px;
-            }
-
-            .section h2 {
-                font-size: 1.3rem;
-            }
-
-            .comment-input-group {
-                flex-direction: column;
-            }
-
-            .comment-input-group input {
-                min-width: 100%;
-            }
-
-            .profile-pic img {
-                width: 140px;
-                height: 140px;
-            }
-        }
-
-        .comment-list::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        .comment-list::-webkit-scrollbar-track {
-            background: var(--bg-secondary);
-            border-radius: 3px;
-        }
-
-        .comment-list::-webkit-scrollbar-thumb {
-            background: var(--accent);
-            border-radius: 3px;
-        }
-
-        .comment-list::-webkit-scrollbar-thumb:hover {
-            background: var(--accent-hover);
-        }
     </style>
 </head>
 
 <body>
+
+    <!-- Fixed Menu Nav -->
+    <nav class="navbar">
+        <a href="#" onclick="showSection('about', event)" class="menu-link active">About Me</a>
+        <a href="#" onclick="showSection('projects', event)" class="menu-link">Coding Projects</a>
+        <a href="#" onclick="showSection('video', event)" class="menu-link">Video Intro</a>
+        <a href="#" onclick="showSection('clinic', event)" class="menu-link">Clinic Experience</a>
+    </nav>
+
     <div class="container">
         
-        <div class="profile-header">
-            <div class="profile-pic">
-                <img src="photo/dio.jpg" alt="Profile picture of Diojames Geralde">
+        <!-- ABOUT SECTION -->
+        <div id="about" class="page-section active">
+            <div class="profile-header">
+                <div class="profile-pic">
+                    <img src="photo/dio.jpg" alt="Profile picture of Diojames Geralde">
+                </div>
+                <h1>Diojames Geralde</h1>
+                <p>Student | Fitness Enthusiast | Music Lover</p>
+                <div class="header-nav">
+                    <a href="gym.html" class="nav-btn">💪 Gym Journey</a>
+                </div>
             </div>
-            <h1>Diojames Geralde</h1>
-            <p>Student | Fitness Enthusiast | Music Lover</p>
-            <div class="header-nav">
-                <a href="gym.html" class="nav-btn">💪 Gym Journey</a>
-            </div>
+
+            <section class="section">
+                <h2>About Me</h2>
+                <p>
+                    Hello! I'm a student who enjoys spending my free time doing things I'm passionate about. 
+                    I find balance between physical fitness, relaxation, and entertainment. Solo Leveling is 
+                    one of my favorite series for its incredible action sequences and compelling storyline.
+                </p>
+
+                <h3>Hobbies & Interests</h3>
+                <ul>
+                    <li>Going to the gym and staying fit</li>
+                    <li>Enjoying quality sleep and rest</li>
+                    <li>Listening to music and discovering new artists</li>
+                    <li>Watching action and adventure series like Solo Leveling</li>
+                </ul>
+
+                <h3>Favorite Website</h3>
+                <p>
+                    I spend a lot of time on 
+                    <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a> 
+                    discovering entertaining and inspiring content.
+                </p>
+            </section>
         </div>
 
-        <section class="section">
-            <h2>About Me</h2>
-            <p>
-                Hello! I'm a student who enjoys spending my free time doing things I'm passionate about. 
-                I find balance between physical fitness, relaxation, and entertainment. Solo Leveling is 
-                one of my favorite series for its incredible action sequences and compelling storyline.
-            </p>
-
-            <h3>Hobbies & Interests</h3>
-            <ul>
-                <li>Going to the gym and staying fit</li>
-                <li>Enjoying quality sleep and rest</li>
-                <li>Listening to music and discovering new artists</li>
-                <li>Watching action and adventure series like Solo Leveling</li>
-            </ul>
-
-            <h3>Favorite Website</h3>
-            <p>
-                I spend a lot of time on 
-                <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a> 
-                discovering entertaining and inspiring content.
-            </p>
-        </section>
-
-        <section class="section">
-            <h2>Video Introduction</h2>
-            <div class="video-wrapper">
-                <video controls>
-                    <source src="video/geralde.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-            </div>
-        </section>
-
-        <section class="section">
-            <h2>School Clinic Experience</h2>
-            
-            <div class="clinic-container">
-                <img src="photo/clinic.jpg" class="clinic-img" alt="School clinic room">
-
-                <h3>My Reflection</h3>
-                <p>
-                    During school hours, I suddenly developed a fever and felt incredibly weak and dizzy. 
-                    My teacher noticed my condition immediately and helped me without hesitation. I was 
-                    brought to the clinic for proper care and allowed to rest.
-                </p>
-
-                <p>
-                    The school nurse checked my temperature and ensured I was comfortable and safe. 
-                    This experience taught me the importance of having a supportive school community. 
-                    I felt relieved knowing I was being taken care of properly.
-                </p>
-
-                <h3>Key Moments</h3>
-                <ul>
-                    <li>Experiencing weakness and dizziness during school</li>
-                    <li>Teacher's immediate assistance and concern</li>
-                    <li>Professional care from the school nurse</li>
-                    <li>Recovery through proper rest and care</li>
-                    <li>Appreciation for school support systems</li>
-                </ul>
-            </div>
-
-            <div class="comment-section">
-                <h3>Comments</h3>
+        <!-- CODING PROJECTS SECTION -->
+        <div id="projects" class="page-section">
+            <section class="section">
+                <h2>Coding Projects</h2>
+                <p>Here are some of the coding projects I've built:</p>
                 
-                <div class="comment-input-group">
-                    <input 
-                        type="text" 
-                        id="commentInput" 
-                        placeholder="Share your thoughts about this experience..."
-                        aria-label="Comment input"
-                    >
-                    <button onclick="addComment()" aria-label="Post comment">Post</button>
+                <div class="projects-grid">
+                    <!-- Mini Calculator Project -->
+                    <div class="project-card">
+                        <h3>Mini Calculator</h3>
+                        <p>A simple interactive calculator built using HTML, CSS, and JavaScript.</p>
+                        <div class="calculator-wrapper">
+                            <table class="calculator-table">
+                              <tr><td colspan="4"><input type="text" id="display" disabled></td></tr>
+                              <tr>
+                                <td><button onclick="press('7')">7</button></td>
+                                <td><button onclick="press('8')">8</button></td>
+                                <td><button onclick="press('9')">9</button></td>
+                                <td><button onclick="press('/')">÷</button></td>
+                              </tr>
+                              <tr>
+                                <td><button onclick="press('4')">4</button></td>
+                                <td><button onclick="press('5')">5</button></td>
+                                <td><button onclick="press('6')">6</button></td>
+                                <td><button onclick="press('*')">×</button></td>
+                              </tr>
+                              <tr>
+                                <td><button onclick="press('1')">1</button></td>
+                                <td><button onclick="press('2')">2</button></td>
+                                <td><button onclick="press('3')">3</button></td>
+                                <td><button onclick="press('-')">−</button></td>
+                              </tr>
+                              <tr>
+                                <td><button onclick="clearDisplay()">C</button></td>
+                                <td><button onclick="press('0')">0</button></td>
+                                <td><button onclick="calculate()">=</button></td>
+                                <td><button onclick="press('+')">+</button></td>
+                              </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Student Portal Project -->
+                    <div class="project-card">
+                        <h3>Student Portal</h3>
+                        <p>An interactive student portal featuring a grade checker, navigation router, and a membership eligibility tool.</p>
+                        <div class="portal-widget">
+                            <h2 style="color: #333; font-size: 1.4rem; margin-bottom: 10px;">STUDENT PORTAL</h2>
+                            <hr style="border: 0; border-top: 1px solid #ddd; margin: 10px 0;">
+
+                            <h3 style="color: #555; font-size: 1rem;">Student Grade Checker</h3>
+                            <label style="font-size: 0.9rem;">Enter Grade:</label><br>
+                            <input type="number" id="grade" placeholder="Enter grade"><br><br>
+                            <button onclick="checkGrade()">Check Result</button>
+                            <h4 style="margin-top: 10px; color: #555;">Result:</h4>
+                            <p id="result" style="margin-top: 5px;"></p>
+
+                            <hr style="border: 0; border-top: 1px solid #ddd; margin: 15px 0;">
+
+                            <h3 style="color: #555; font-size: 1rem;">Student Portal Menu</h3>
+                            <label style="font-size: 0.9rem;">Select Menu:</label><br>
+                            <select id="menu">
+                                <option value="Home">Home</option>
+                                <option value="Profile">Profile</option>
+                                <option value="Subjects">Subjects</option>
+                                <option value="Grades">Grades</option>
+                                <option value="Logout">Logout</option>
+                            </select><br><br>
+                            <button onclick="openPage()">Open Page</button>
+                            <h4 style="margin-top: 10px; color: #555;">Output:</h4>
+                            <p id="output" style="margin-top: 5px;"></p>
+
+                            <hr style="border: 0; border-top: 1px solid #ddd; margin: 15px 0;">
+
+                            <h3 style="color: #555; font-size: 1rem;">Membership Checker</h3>
+                            <label style="font-size: 0.9rem;">Enter Age:</label><br>
+                            <input type="number" id="age" placeholder="Enter age"><br><br>
+                            <button onclick="checkMembership()">Check Eligibility</button>
+                            <h4 style="margin-top: 10px; color: #555;">Status:</h4>
+                            <p id="membership" style="margin-top: 5px;"></p>
+                        </div>
+                    </div>
+
+                    <!-- Mini Study Corner Project -->
+                    <div class="project-card">
+                        <h3>Mini Study Corner</h3>
+                        <p>A CSS layout and interactive reflection project showcasing CSS positioning, floats, and z-index.</p>
+                        
+                        <div style="margin-top: 20px;">
+                            <h4 style="color: var(--accent); margin-bottom: 10px;">Study Desk</h4>
+                            <div class="desk">
+                              <div class="object laptop">Laptop</div>
+                              <div class="object coffee-cup">Coffee Cup</div>
+                              <div class="object notebook">Notebook</div>
+                              <div class="object lamp">Lamp</div>
+                              <div class="object phone">Phone</div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 20px;">
+                            <h4 style="color: var(--accent); margin-bottom: 10px;">Float Layout</h4>
+                            <div class="float-wrap">
+                              <div class="float-left">
+                                <h3 style="font-size: 1rem; color: var(--text-primary); margin-top: 0;">About Me</h3>
+                                <p style="font-size: 0.9rem;">Hi, I'm Mark John Espinosa, a student learning programming! I enjoy coding and web design.</p>
+                              </div>
+                              <div class="float-right">
+                                <h3 style="font-size: 1rem; color: var(--text-primary); margin-top: 0;">Quote</h3>
+                                <p class="quote" style="font-size: 0.9rem;">"Small steps every day build big results."</p>
+                              </div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 20px;">
+                            <h4 style="color: var(--accent); margin-bottom: 10px;">Z-Index Challenge</h4>
+                            <div class="z-stage">
+                              <div class="z-box z1">z-index: 1</div>
+                              <div class="z-box z5">z-index: 5</div>
+                              <div class="z-box z10">z-index: 10</div>
+                            </div>
+                            <div class="answer-box">
+                              <strong>Why is the top box displayed above the others?</strong><br>
+                              The box with <code>z-index: 10</code> sits on top because a higher z-index value places an element closer to the viewer along the stacking axis.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- VIDEO INTRODUCTION SECTION -->
+        <div id="video" class="page-section">
+            <section class="section">
+                <h2>Video Introduction</h2>
+                <div class="video-wrapper">
+                    <video controls>
+                        <source src="video/geralde.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </section>
+        </div>
+
+        <!-- CLINIC EXPERIENCE SECTION -->
+        <div id="clinic" class="page-section">
+            <section class="section">
+                <h2>School Clinic Experience</h2>
+                
+                <div class="clinic-container">
+                    <img src="photo/clinic.jpg" class="clinic-img" alt="School clinic room">
+
+                    <h3>My Reflection</h3>
+                    <p>
+                        During school hours, I suddenly developed a fever and felt incredibly weak and dizzy. 
+                        My teacher noticed my condition immediately and helped me without hesitation. I was 
+                        brought to the clinic for proper care and allowed to rest.
+                    </p>
+
+                    <p>
+                        The school nurse checked my temperature and ensured I was comfortable and safe. 
+                        This experience taught me the importance of having a supportive school community. 
+                        I felt relieved knowing I was being taken care of properly.
+                    </p>
+
+                    <h3>Key Moments</h3>
+                    <ul>
+                        <li>Experiencing weakness and dizziness during school</li>
+                        <li>Teacher's immediate assistance and concern</li>
+                        <li>Professional care from the school nurse</li>
+                        <li>Recovery through proper rest and care</li>
+                        <li>Appreciation for school support systems</li>
+                    </ul>
                 </div>
 
-                <div class="comment-list" id="commentList">
-                    <div class="empty-state">No comments yet. Be the first to share!</div>
+                <div class="comment-section">
+                    <h3>Comments</h3>
+                    
+                    <div class="comment-input-group">
+                        <input 
+                            type="text" 
+                            id="commentInput" 
+                            placeholder="Share your thoughts about this experience..."
+                            aria-label="Comment input"
+                        >
+                        <button onclick="addComment()" aria-label="Post comment">Post</button>
+                    </div>
+
+                    <div class="comment-list" id="commentList">
+                        <div class="empty-state">No comments yet. Be the first to share!</div>
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        </div>
     </div>
 
     <script>
+        // Menu Tab Switcher
+        function showSection(sectionId, event) {
+            event.preventDefault();
+            
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            const links = document.querySelectorAll('.menu-link');
+            links.forEach(link => link.classList.remove('active'));
+
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Calculator Functions
+        function press(val) {
+            document.getElementById('display').value += val;
+        }
+
+        function clearDisplay() {
+            document.getElementById('display').value = '';
+        }
+
+        function calculate() {
+            try {
+                document.getElementById('display').value = eval(document.getElementById('display').value);
+            } catch (error) {
+                document.getElementById('display').value = 'Error';
+            }
+        }
+
+        // Student Portal Functions
+        function checkGrade() {
+            let grade = Number(document.getElementById("grade").value);
+            let result = document.getElementById("result");
+
+            if (grade >= 75) {
+                result.textContent = "Passed";
+                result.style.color = "green";
+            } else {
+                result.textContent = "Failed";
+                result.style.color = "red";
+            }
+        }
+
+        function openPage() {
+            let menu = document.getElementById("menu").value;
+            let output = document.getElementById("output");
+
+            switch (menu) {
+                case "Home":
+                    output.textContent = "Welcome to Home Page";
+                    break;
+                case "Profile":
+                    output.textContent = "Viewing Student Profile";
+                    break;
+                case "Subjects":
+                    output.textContent = "Subject List";
+                    break;
+                case "Grades":
+                    output.textContent = "Viewing Grades";
+                    break;
+                case "Logout":
+                    output.textContent = "You have logged out";
+                    break;
+                default:
+                    output.textContent = "Invalid Menu";
+            }
+            output.style.color = "#333";
+        }
+
+        function checkMembership() {
+            let age = Number(document.getElementById("age").value);
+            let membership = document.getElementById("membership");
+
+            if (age >= 18) {
+                membership.textContent = "Eligible for Student Council";
+                membership.style.color = "green";
+            } else {
+                membership.textContent = "Not Eligible";
+                membership.style.color = "red";
+            }
+        }
+
+        // Comments System
         let comments = JSON.parse(localStorage.getItem("clinicComments")) || [];
 
         function renderComments() {
@@ -583,6 +876,7 @@
             }
         });
 
+        // Initialize comments on load
         renderComments();
     </script>
 </body>
